@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="240" viewBox="0 0 480 240">
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#165d59"/></marker></defs>
+  <g fill="#fff" stroke="#aebbb5">
+    <rect x="60" y="4" width="360" height="50" rx="8"/>
+    <rect x="60" y="94" width="360" height="50" rx="8"/>
+    <rect x="60" y="184" width="360" height="50" rx="8"/>
+  </g>
+  <g stroke="#165d59" stroke-width="2" marker-end="url(#arrow)"><path d="M240 58v29"/><path d="M240 148v29"/></g>
+  <g fill="#17212b" text-anchor="middle" font-family="system-ui,sans-serif" font-size="20">
+    <text x="240" y="36">Record transaction locally</text>
+    <text x="240" y="126">Retry when connectivity returns</text>
+    <text x="240" y="216">Sync without duplicate records</text>
+  </g>
+</svg>
