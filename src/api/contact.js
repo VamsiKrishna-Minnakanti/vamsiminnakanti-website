@@ -77,8 +77,15 @@ export async function handleContact(request, env) {
       signal: AbortSignal.timeout(8000),
     });
     if (response.ok) return json({ ok: true });
-  } catch {
-    return json({ error: 'Could not send your message. Please try again or reach out on LinkedIn.' }, 502);
+
+    const details = await response.json().catch(() => null);
+    const code = typeof details?.name === 'string' && /^[a-z][a-z0-9_]{0,63}$/.test(details.name)
+      ? details.name
+      : 'unknown';
+    console.error('Contact email rejected by Resend', { status: response.status, code });
+  } catch (error) {
+    const kind = error?.name === 'TimeoutError' ? 'timeout' : 'request_failed';
+    console.error('Contact email request to Resend failed', { kind });
   }
   return json({ error: 'Could not send your message. Please try again or reach out on LinkedIn.' }, 502);
 }
